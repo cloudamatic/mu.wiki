@@ -1,4 +1,4 @@
-##Welcome to the mu wiki! #
+##Welcome to the Platform.mu wiki! #
 
 ###About platform.mu #
 Platform.mu is a complete cloud deployment solution designed to provision, orchestrate and manage complex
@@ -7,3 +7,9 @@ application, platform or combination on a wide range of infrastructure targets, 
 and including other clouds, virtualized environments and bare iron.
 
 This wiki provides preliminary documentation for Platform.mu's initial  Open Source release.  Our eventual documentation plan will involve a dedicated website available from our [Platform.mu](platform.mu) URL.
+
+###Contents #
+* [[Architecture and components | architecture]] (for architects)
+* [[Platform.mu usage | usage]] (for deployers)
+* [[Simple use cases|simpleusecases]] and examples
+* [[More complex use cases|complexusecases]] and examples
