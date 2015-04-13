@@ -48,3 +48,5 @@ access and staging order using dependencies in the BOK, securely provides creden
 artifacts using vault references in the BOK and joins artifacts to a Nagios continuous monitoring
 domain.
 * Artifacts continue to communicate with “Momma Cat” for updates and notifications.
+
+[[blob/master/images/Mu_Deploy_Cycle.jpg]]
