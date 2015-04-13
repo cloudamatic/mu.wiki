@@ -9,7 +9,8 @@ and including other clouds, virtualized environments and bare iron.
 This wiki provides preliminary documentation for Platform.mu's initial  Open Source release.  Our eventual documentation plan will involve a dedicated website available from our [Platform.mu](platform.mu) URL.
 
 ###Contents #
-* [[Architecture and components | Architecture]] (for architects)
+* [[High Level Architecture | Architecture]] (for architects)
+* [[Platform.mu Components | Components]] 
 * [[Platform.mu usage | Usage]] (for deployers)
 * [[Simple use cases|Simple Use Cases]] and examples
 * [[More complex use cases|Complex Use Cases]] and examples
