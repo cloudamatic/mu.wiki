@@ -50,5 +50,5 @@ domain.
 * Artifacts continue to communicate with “Momma Cat” for updates and notifications.
 
 <center>![Components](Components_images\Components.png)
->
+
 Figure 1 - Platform.mu Deployment Cycle </center>
