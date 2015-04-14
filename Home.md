@@ -13,7 +13,7 @@ This wiki provides preliminary documentation for Platform.mu's initial  Open Sou
 * [[Platform.mu Components | Components]] 
 * [[Deployment Descriptors | Deployment Descriptors]] -- Introducing the "Basket of Kittens"
 * [[Initial Walkthru | Walkthru]] -- Your first "Basket of Kittens"
-* [[Simple use cases|Simple Use Cases]] and examples
+* [[Simple use cases|Simple_Use_cases]] and examples
 * [[More complex use cases|Complex Use Cases]] and examples
 * [[Platform.mu usage | Usage]] 
 * [[Platform.mu Technical Documentation| Technical Documentation]] 
