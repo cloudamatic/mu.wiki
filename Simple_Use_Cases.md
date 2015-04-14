@@ -8,7 +8,7 @@ The deployment descriptor below is a single-file BOK to start a demonstration ra
 
 Everything else is left fairly simple ... note no shared firewall rules yet, etc.
 
-![Simple_Use_Cases](Simple_Use_Cases_images\Simple_Use_Cases.png)
+![Simple_Use_Cases](Simple_Use_Cases_images\/Simple_Use_Cases.png)
 
 Let's walk through some of the differences:
 
