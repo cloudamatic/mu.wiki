@@ -1,4 +1,4 @@
-## Introducing Deployment Descriptors -- The "Basket of Kittens"
+## Introducing the "Basket of Kittens"
 The key paradigm for Platform.mu is:
 
 * Fully describe all elements of a deployment, regardless of complexity, then
