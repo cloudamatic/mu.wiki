@@ -65,17 +65,19 @@ These lines specify a Chef run-list in the form of a single recipe.  You can, of
 ####Lines 38:41 for Orchestration
 This very simple orchestration example declares that the server depends on the existence of the database and should not be provisioned until the database is deployed.
 
+###Adding a Database for Provisioning 
+This example includes an AWS RDS database for the rails installation.  Provisioning is fairly basic and places the DB in all public subnets, as discussed in our VPC section.  
 
+Orchestration at the database level is absent in this example -- a more robust example might, for example, configure database firewall rules orchestrated with the server firewall rules to ensure that only servers if a particular tier can reach the database.
 
+####Lines 60:64
+These lines define the database provisioning in terms of name, size, the DB engine to use, access port and the like.  Many more options are available, see the MU Documentation.
 
+####Lines 65:77
+These lines define a VPC provisioning pattern similar to the pattern we discussed in the Server resource.  In this case we provision the database in all public subnets, again as discussed in the VPC section.
 
+Note that if this deployment references a VPC with less than two public subnets it will fail based on AWS requirements.
 
-
-
-
-
-
-
-actually "doing something" to the provisioned server resource.  In Platform.mu "doing something" involves configuration (in this case) and orchestration (in more complex cases to come):
+Also note that for simplicity the database uses public subnets, but unless this is a specific requirement, it's a bad idea.  Put databases in private subnets, and access them via instances as a general rule.
 
 
