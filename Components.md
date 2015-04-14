@@ -49,6 +49,8 @@ artifacts using vault references in the BOK and joins artifacts to a Nagios cont
 domain.
 * Artifacts continue to communicate with “Momma Cat” for updates and notifications.
 
-<center>![Components](Components_images\/Components.png)
+<center>
+![Components](Components_images\/Components.png)
 
-Figure 1 - Platform.mu Deployment Cycle </center>
+Figure 1 - Platform.mu Deployment Cycle 
+</center>
