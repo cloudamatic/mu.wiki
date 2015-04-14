@@ -2,7 +2,7 @@
 ## Your First Basket of Kittens ##
 Platform.mu provides a number of illustrations and deployment patterns to get you started, ranging from the trivial to complex multitier deployments.  A full set of demonstration BOK's are available in our [repository](https://github.com/eGT-Labs/mu/tree/master/demo) as illustrated in Figure 1 below:
 <center>
-![demos](Walkthru_images\demos.png)
+![demos](Walkthru_images\/demos.png)
 Figure 1: View of mu demos in GitHub
 </center>
 
