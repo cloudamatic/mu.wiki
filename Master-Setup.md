@@ -19,7 +19,7 @@ AWS roles reference AWS Policies, which in turn contain JSON-based policy langua
 
 Set up our simple master role with admin permissions by creating a role with a name like mu-master-role and referencing the preexisting AWS admin policy along these lines:
 
-![admin-policy](Master-Setup_images\admin-policy.png)
+![admin-policy](Master-Setup_images\/admin-policy.png)
 
 The Administrator policy  will already exist.  If you want to tailor the policy later, see the node example below for custom policies.
 
@@ -28,11 +28,11 @@ The Mu node role is a starting place for node permissions, and should represent 
 
 Start by using the AWS console to create a custom policy for nodes, called something like mu-node-policy.  Tailor the actual policy language to suit your needs -- the example below contains a ManageVolume statement that gives nodes useful permissions on volumes, and a second BackupBucketPolicy that defines access to a S3 bucket.  Tailor to your needs.
 
-![mu-node-policy](Master-Setup_images\mu-node-policy.png)
+![mu-node-policy](Master-Setup_images\/mu-node-policy.png)
 
 Now create your mu-node role, and associate the new policy:
 
-![assoc-node-policy](Master-Setup_images\assoc-node-policy.png)
+![assoc-node-policy](Master-Setup_images\/assoc-node-policy.png)
 
 * Identify or create an AWS Policy
 
@@ -51,8 +51,8 @@ Now let's launch and configure a Platform.mu master:
 ###Launch the Master Instance
 
 1. Launch an instance in your target VPC with the mu-master role you created.  
-![launch-instance](Master-Setup_images\launch-instance.png)
-1. Use at least a t2.medium instance size, and a relatively recent CentOS 6 AMI.  We recommend using our public pre-hardened CentOS6 AMI listed in the [[repository | [https://github.com/eGT-Labs/mu/blob/demo_update/modules/mu/defaults/amazon_images.yaml](https://github.com/eGT-Labs/mu/blob/demo_update/modules/mu/defaults/amazon_images.yaml)]] but any recent CentOS or RHEL 6 should do with minor differences.
+![launch-instance](Master-Setup_images\/launch-instance.png)
+1. Use at least a t2.medium instance size, and a relatively recent CentOS 6 AMI.  We recommend using our public pre-hardened CentOS6 AMI listed in the [repository] (https://github.com/eGT-Labs/mu/blob/demo_update/modules/mu/defaults/amazon_images.yaml) but any recent CentOS or RHEL 6 should do with minor differences.
 1. When launching, be sure to include your own IP in the Mu.master security group so you can connect
 1. Be sure to specify an SSH public key that you have the corresponding private key for
 
@@ -64,15 +64,15 @@ Now let's launch and configure a Platform.mu master:
 1. Execute the script
 1. Fill in the key variables in the configuration dialog.  At minimum you will need to specify the admin email and password. 
 1. Additional variables include additional chef repositories (for your personal platform deployment code if you have any yet), a friendly hostname, and whether you want this master to be able to "invade" deploys created by other masters in this account, usually for cleanup or migration purposes.  Here's a typical example:
-![configure-envt](Master-Setup_images\configure-envt.png)
+![configure-envt](Master-Setup_images\/configure-envt.png)
 
 1. Enter "O" (the letter oh) to configure
 1. In a minute you'll be asked to paste in a github key.  Paste one in that can access the Platform.mu repository and end with CTRL-D
 1. The rest of the setup is automatic and takes about a half hour.  At the end you should see:
-![successful-install](Master-Setup_images\successful-install.png)
+![successful-install](Master-Setup_images\/successful-install.png)
 
 Don't forget to source your environment as stated.  You're done and ready to work.
 
 You can test by deploying something simple:
 
-![launch-demo](Master-Setup_images\launch-demo.png)
+![launch-demo](Master-Setup_images\/launch-demo.png)
