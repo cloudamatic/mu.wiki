@@ -39,4 +39,17 @@
       ]
     }
   ]
-}
+}```
+
+* Create role with policy
+* Launch with Role, correct AMI, t2.med or better
+* Select a valid VPC
+* Open a port to yourself
+* Select a certificate
+* Associate an EIP
+* SSH in
+* Get the install
+* Fill the parms
+* Run the script
+* Source the environment
+* Run 
