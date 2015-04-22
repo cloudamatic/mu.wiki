@@ -26,9 +26,44 @@ The Administrator policy  will already exist.  If you want to tailor the policy 
 ###Create Mu Node Role
 The Mu node role is a starting place for node permissions, and should represent the minimum set of permissions to carry out AWS operations that you expect for all of your nodes.  You can always modify in the BOK as noted.
 
-Start by using the AWS console to create a custom policy for nodes, called something like mu-node-policy.  Tailor the actual policy language to suit your needs -- the example below contains a ManageVolume statement that gives nodes useful permissions on volumes, and a second BackupBucketPolicy that defines access to a S3 bucket.  Tailor to your needs.
-
+Start by using the AWS console to create a custom policy for nodes, called something like mu-node-policy.  Tailor the actual policy language to suit your needs -- the example below contains a ManageVolume statement that gives nodes useful permissions on volumes, and a second BackupBucketPolicy that defines access to a S3 bucket.  Tailor to your needs.  
 ![mu-node-policy](Master-Setup_images\/mu-node-policy.png)
+
+And a copyable example:
+
+```{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ManageVolumePolicy",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateTags",
+                "ec2:CreateVolume",
+                "ec2:AttachVolume",
+                "ec2:DetachVolume",
+                "ec2:DescribeInstanceAttribute",
+                "ec2:DescribeVolumeAttribute",
+                "ec2:DescribeVolumeStatus",
+                "ec2:DescribeVolumes"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "BackupBucketPolicy",
+            "Effect": "Allow",
+            "Action": [
+                "s3:*"
+            ],
+            "Resource": [
+                "arn:aws:s3:::somebucketorother",
+                "arn:aws:s3:::somebucketorother/*"
+            ]
+        }
+    ]
+}```
 
 Now create your mu-node role, and associate the new policy:
 
