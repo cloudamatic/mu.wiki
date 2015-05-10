@@ -2,12 +2,13 @@ Wordpress Demo
 
 As we enter more complex use cases for our application stacks, it is convenient to split a long YAML configuration files into specialized individual components.
 
-Our Wordpress demo is one such example of a complex use case with a BOK split across multiple YAML files. This demo creates provisions an Elastic Load Balancer, 1 EC2 instance and 1 RDS database, all in a new VPC. 
-
-https://github.com/eGT-Labs/mu/blob/demo_update/demo/wordpress/master.yaml
+The Wordpress demo is an example of a complex use case with a BOK split across multiple YAML files. This demo provisions 1 Elastic Load Balancer, 1 EC2 instance and 1 RDS database, all in a new VPC. 
 
 The master.yml is the master BOK that is used with the mu-deploy command to provision this stack.
 
+-------------------------------------------
+------------- master.yaml -----------------
+-------------------------------------------
 Lines 1:5
 We introduce some ERB code (between <% and %> that:
 Line 4: Invokes a Mu utility function to retrieve all available AWS availability zones from the current account and stores the result in a global $azs variable that will be available from any BOK component or include in this deploy. The ListAZs function is so often used that it's a top level call, usable without the MU:: namespace prefix.
@@ -16,7 +17,7 @@ Line 6:9
 If a VPC_ID is not passed as a mu-deploy parameter, we include the vpc.yaml file that describes the specs for a new VPC to be created.
 
 -------------------------------------------
-------------- vpc.yaml -----------------
+--------------- vpc.yaml ------------------
 -------------------------------------------
 
 Line 2:13
@@ -75,3 +76,7 @@ Both the VPC name and subnet name map to the names in the vpc.yaml.
 
 Line 26: 27
 Configuration Management section which specifies the recipe to run on the server after orchestration
+
+
+General Notes:
+We're simply using include blocks to include individual YML files to construct a complete master BOK. The include blocks can be replaced with the actual contents of the files they're including and the master.yml BOK will still work.
