@@ -6,6 +6,8 @@ The Wordpress demo is an example of a complex use case with a BOK split across m
 
 The master.yml is the master BOK that is used with the mu-deploy command to provision this stack.
 
+### master.yml
+
 ![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_master.png)
 
 Lines 1:5
@@ -14,6 +16,8 @@ Line 4: Invokes a Mu utility function to retrieve all available AWS availability
 Line 6:9
 
 If a VPC_ID is not passed as a mu-deploy parameter, we include the vpc.yaml file that describes the specs for a new VPC to be created.
+
+### vpc.yml
 
 ![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_vpc.png)
 
@@ -24,6 +28,8 @@ This is a standard pattern for creating route tables in a new VPC. We create 2 r
 Line 15: 35
 
 This is a standard pattern for creating subnets in a new VPC. Mu makes the $az global variable available to all the BOKs. In this common VPC pattern, we leverage this ruby array of availability zones to create a public and a private subnet in each availability zone in the region we are currently provisioning in.
+
+### loadbalancers.yml
 
 ![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_loadbalancers.png)
 
@@ -42,7 +48,9 @@ Specify the ELB settings that the creation wizard of the AWS console asks for wh
 Line 22: 24
 As we have seen many times before, specifying dependencies is an important mu BOK component. Here we tell the mu-deploy command to provision and wait on the VPC to be created before creating an ELB in that VPC.
 
-![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_databases.png)
+### database.yml
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_database.png)
 
 Line 3
 Indicates that we’re launching a new RDS. Other options are launching from an existing snapshot. For launching from an existing snapshot, this setting would be set to existing.
@@ -53,8 +61,9 @@ The VPC to provision the RDS database in. The name of the VPC in line 6 maps to 
 Line 11
 Indicates that the RDS database should be publicly accessible. If this setting were set to false, the RDS endpoint would only be accessible to the machines within that VPC (no internet access).
 
+### server.yml
 
-![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_loadbalancers.png)
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_server.png)
 
 Line 4: 5
 The load balancer to associate this instance with.
@@ -68,6 +77,21 @@ Both the VPC name and subnet name map to the names in the vpc.yaml.
 Line 26: 27
 Configuration Management section which specifies the recipe to run on the server after orchestration
 
+### bastion.yml
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_bastion.png)
+
+Line 2
+The standard amazon NAT AMI.
+
+Line 5
+Amazon recommends this setting be set to FALSE for NAT instances
+
+Line 8: 10
+Both the VPC name and subnet name map to the names in the vpc.yaml.
+
+Line 14: 28
+Security group rules for the NAT SG
 
 General Notes:
 We're simply using include blocks to include individual YML files to construct a complete master BOK. The include blocks can be replaced with the actual contents of the files they're including and the master.yml BOK will still work.
