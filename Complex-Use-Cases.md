@@ -6,9 +6,8 @@ The Wordpress demo is an example of a complex use case with a BOK split across m
 
 The master.yml is the master BOK that is used with the mu-deploy command to provision this stack.
 
--------------------------------------------
-------------- master.yaml -----------------
--------------------------------------------
+![Complex_Use_Cases](Complex_Use_Cases_images/wordpress/master.png)
+
 Lines 1:5
 We introduce some ERB code (between <% and %> that:
 Line 4: Invokes a Mu utility function to retrieve all available AWS availability zones from the current account and stores the result in a global $azs variable that will be available from any BOK component or include in this deploy. The ListAZs function is so often used that it's a top level call, usable without the MU:: namespace prefix.
