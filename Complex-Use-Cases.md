@@ -12,10 +12,14 @@ The master.yml is the master BOK that is used with the mu-deploy command to prov
 
 Lines 1:5
 We introduce some ERB code (between <% and %> that:
-Line 4: Invokes a Mu utility function to retrieve all available AWS availability zones from the current account and stores the result in a global $azs variable that will be available from any BOK component or include in this deploy. The ListAZs function is so often used that it's a top level call, usable without the MU:: namespace prefix.
-Line 6:9
 
+Line 4: Invokes a Mu utility function to retrieve all available AWS availability zones from the current account and stores the result in a global $azs variable that will be available from any BOK component or include in this deploy. The ListAZs function is so often used that it's a top level call, usable without the MU:: namespace prefix.
+
+Line 6:9
 If a VPC_ID is not passed as a mu-deploy parameter, we include the vpc.yaml file that describes the specs for a new VPC to be created.
+
+Line 11, 13, 15, 16
+We're simply using include blocks to include individual YML files to construct a complete master BOK. The include blocks can be replaced with the actual contents of the files they're including and the master.yml BOK will still work.
 
 ### vpc.yml
 
@@ -93,5 +97,15 @@ Both the VPC name and subnet name map to the names in the vpc.yaml.
 Line 14: 28
 Security group rules for the NAT SG
 
-General Notes:
-We're simply using include blocks to include individual YML files to construct a complete master BOK. The include blocks can be replaced with the actual contents of the files they're including and the master.yml BOK will still work.
+
+### How to access the wordpress site after a successful deploy
+
+Once the deploy succesfully finishes, use the ELB CNAME to access the wordpress site. You should see the wordpress homepage.
+
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_homepage.png)
+
+
+You can access the wordpress admin dashboard (<ELB CNAME>/wp-login.php) using the following credentials:
+username: admin
+password: admin
