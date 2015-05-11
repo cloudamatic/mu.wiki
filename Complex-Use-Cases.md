@@ -107,5 +107,7 @@ Once the deploy succesfully finishes, use the ELB CNAME to access the wordpress 
 
 
 You can access the wordpress admin dashboard (<ELB CNAME>/wp-login.php) using the following credentials:
+
 username: admin
+
 password: admin
