@@ -15,9 +15,7 @@ Line 6:9
 
 If a VPC_ID is not passed as a mu-deploy parameter, we include the vpc.yaml file that describes the specs for a new VPC to be created.
 
--------------------------------------------
---------------- vpc.yaml ------------------
--------------------------------------------
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_vpc.png)
 
 Line 2:13
 
@@ -27,9 +25,7 @@ Line 15: 35
 
 This is a standard pattern for creating subnets in a new VPC. Mu makes the $az global variable available to all the BOKs. In this common VPC pattern, we leverage this ruby array of availability zones to create a public and a private subnet in each availability zone in the region we are currently provisioning in.
 
---------------------------------------------------------
-------------- loadbalancers.yaml -----------------
---------------------------------------------------------
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_loadbalancers.png)
 
 Line 3
 We specify the name of the VPC to provision the load balancer in. The name maps to Line 1 of vpc.yaml.
@@ -46,9 +42,7 @@ Specify the ELB settings that the creation wizard of the AWS console asks for wh
 Line 22: 24
 As we have seen many times before, specifying dependencies is an important mu BOK component. Here we tell the mu-deploy command to provision and wait on the VPC to be created before creating an ELB in that VPC.
 
----------------------------------------------------
-------------- databases.yaml -----------------
----------------------------------------------------
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_databases.png)
 
 Line 3
 Indicates that we’re launching a new RDS. Other options are launching from an existing snapshot. For launching from an existing snapshot, this setting would be set to existing.
@@ -60,9 +54,7 @@ Line 11
 Indicates that the RDS database should be publicly accessible. If this setting were set to false, the RDS endpoint would only be accessible to the machines within that VPC (no internet access).
 
 
----------------------------------------------------
-------------- server.yaml -----------------
----------------------------------------------------
+![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress_loadbalancers.png)
 
 Line 4: 5
 The load balancer to associate this instance with.
