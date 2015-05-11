@@ -6,7 +6,7 @@ The Wordpress demo is an example of a complex use case with a BOK split across m
 
 The master.yml is the master BOK that is used with the mu-deploy command to provision this stack.
 
-![Complex_Use_Cases](Complex_Use_Cases_images\/wordpress\master.png)
+![Complex_Use_Cases](Complex_Use_Cases_images/wordpress/master.png)
 
 Lines 1:5
 We introduce some ERB code (between <% and %> that:
