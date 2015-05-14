@@ -47,9 +47,41 @@ The simple server PHP orchestrates a single server and installs and configures P
 
 ![Simple_Use_Cases](Simple_Use_Cases_images\/simple-server-php-1.png)
 
+Line 7
+Friendly name for the server (mostly used for tagging purposes)
 
+Line 8
+Base AMI to be used
+
+Line 9
+SSH user that the mu master uses to SSH into the node
+
+Line 10
+Size of the EC2 instance
+
+Line 11: 12
+Setting the static IP section to true will assign an Elastic IP on the EC2 instance.
+
+Line 15: 21
+Map to the security group rules.
+
+Line 22: 24
+Important configuration management component. This is where Mu consolidates orchestration and configuration management into one consistent YML / JSON based BOK. Here we set the runlist to run on the nodes.
+
+Line 26: 32
+Here we see an example of Mu dependency injection. The EC2 instance is launched in the VPC specified in this block. This can either be the current VPC (the same VPC as the Mu master), a target VPC, or a new VPC that will be created as part of this run.
 
 ![Simple_Use_Cases](Simple_Use_Cases_images\/simple-server-php-2.png)
+
+
+Line 39: 43
+This is a standard pattern for creating route tables in a new VPC. We create 2 routes tables, a public route table that sends all outbound traffic to the internet gateway, and a private route table that routes all outbound traffic to the NAT instance. Note the dependency on the NAT instance on Line 11. The dependency block is an important component of mu BOKs and enforces an order of creation for the different cloud resources. In this particular case, we want to make sure the mu-deploy creates the NAT instances first before creating the route tables.
+
+Line 44: 49
+This is a standard pattern for creating subnets in a new VPC. Mu makes the $az global variable available to all the BOKs. In this common VPC pattern, we leverage this ruby array of availability zones to create a public and a private subnet in each availability zone in the region we are currently provisioning in. 
+
+NOTE: $vpc_deploy_id, current_vpc and $azs are global variables that the mu platform makes available to all BOKs. This is an important architectural design to allow for "DRY" BOKs.
+
 
 
 

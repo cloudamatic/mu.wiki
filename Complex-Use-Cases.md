@@ -1,8 +1,18 @@
-Wordpress Demo
+## Wordpress Demo
 
 As we enter more complex use cases for our application stacks, it is convenient to split a long YAML configuration files into specialized individual components.
 
-The Wordpress demo is an example of a complex use case with a BOK split across multiple YAML files. This demo provisions 1 Elastic Load Balancer, 1 EC2 instance and 1 RDS database, all in a new VPC. 
+The Wordpress demo is an example of a complex use case with a BOK split across multiple YAML files. This demo provisions 
+
+	1 new VPC
+
+	1 Elastic Load Balancer in VPC
+
+	1 EC2 instance in VPC 
+
+	1 RDS database in VPC
+
+We include multiple BOKs using ruby include blocks leveraging the ERB templates. ERB is a feature of Ruby that enables you to conveniently generate any kind of text, in any quantity, from templates. The templates themselves combine plain text with Ruby code for variable substitution and flow control, which makes them easy to write and maintain.  
 
 The master.yml is the master BOK that is used with the mu-deploy command to provision this stack.
 
@@ -13,7 +23,7 @@ The master.yml is the master BOK that is used with the mu-deploy command to prov
 Lines 1:5
 We introduce some ERB code (between <% and %> that:
 
-Line 4: Invokes a Mu utility function to retrieve all available AWS availability zones from the current account and stores the result in a global $azs variable that will be available from any BOK component or include in this deploy. The ListAZs function is so often used that it's a top level call, usable without the MU:: namespace prefix.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Line 4: Invokes a Mu utility function to retrieve all available AWS availability zones from the current account and stores the result in a global $azs variable that will be available from any BOK component or include in this deploy. The ListAZs function is so often used that it's a top level call, usable without the MU:: namespace prefix.
 
 Line 6:9
 If a VPC_ID is not passed as a mu-deploy parameter, we include the vpc.yaml file that describes the specs for a new VPC to be created.
