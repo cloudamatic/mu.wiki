@@ -41,8 +41,15 @@ The inline ingress-rule is to illustrate simplicity,.  Usually you'll want to pu
 
 ### One Step Up -- A Service that Does (a little) Something
 
-The deployment descriptor below is a very basic single-file BOK to start a single server running PHP.  It goes beyond the absolute minimum in actually "doing something" to the provisioned server resource.  In Platform.mu "doing something" involves configuration (in this case) and orchestration (in more complex cases to come):
+The deployment descriptor below is a very basic single-file BOK to start a single server running PHP.  It goes beyond the absolute minimum in actually "doing something" to the provisioned server resource.  In Platform.mu "doing something" involves configuration (in this case) and orchestration (in more complex cases to come).
 
+The simple server PHP orchestrates a single server and installs and configures PHP on the machine.
+
+![Simple_Use_Cases](Simple_Use_Cases_images\/simple-server-php-1.png)
+
+
+
+![Simple_Use_Cases](Simple_Use_Cases_images\/simple-server-php-2.png)
 
 
 
