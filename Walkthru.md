@@ -1,4 +1,3 @@
-#TODO: Redo all BOK images, check when to introduce VPC
 ## Your First Basket of Kittens ##
 Cloudamatic's mu tooling provides a number of illustrations and deployment patterns to get you started, ranging from the trivial to complex multitier deployments.  A full set of demonstration BOK's are available in our [repository](https://github.com/eGT-Labs/mu/tree/master/demo) as illustrated in Figure 1 below:
 <center>
