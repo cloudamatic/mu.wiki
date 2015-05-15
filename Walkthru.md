@@ -1,12 +1,12 @@
 #TODO: Redo all BOK images, check when to introduce VPC
 ## Your First Basket of Kittens ##
-Platform.mu provides a number of illustrations and deployment patterns to get you started, ranging from the trivial to complex multitier deployments.  A full set of demonstration BOK's are available in our [repository](https://github.com/eGT-Labs/mu/tree/master/demo) as illustrated in Figure 1 below:
+Cloudamatic's mu tooling provides a number of illustrations and deployment patterns to get you started, ranging from the trivial to complex multitier deployments.  A full set of demonstration BOK's are available in our [repository](https://github.com/eGT-Labs/mu/tree/master/demo) as illustrated in Figure 1 below:
 <center>
 ![demos](Walkthru_images\/demos.png)
 Figure 1: View of mu demos in GitHub
 </center>
 
-Optionally additional targeted deployments for useful services such as GlusterFS clusters, etc. are available outside the open source project from our Apps repository at [apps.mu](http://apps.mu) 
+Optionally additional targeted deployments for useful services such as GlusterFS clusters, etc. will be available in future outside the open source project through our enhanced Apps program.  [Contact us](mailto:robert.patt-corner@eglobaltech.com) if you're interested in enhanced apps or Cloudamatic/mu training. 
 ###The Absolute Bare Minimum
 The simple-server basket of kittens (BOK) below represents the absolute bare minimum descriptor to bring up a server.  While not that useful in itself, it illustrates how little is required to start using Platform.mu, and provides a building block for more complex and useful deployments:
 <center>
