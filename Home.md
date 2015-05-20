@@ -8,7 +8,7 @@ and including other clouds, virtualized environments and bare iron.
 
 ####For brevity we'll refer to Cloudamatic's tooling as "Mu" or "mu" throughout the remainder of this documentation.###
 
-This wiki provides preliminary documentation for the mu tooling's initial  Open Source release.  Our eventual documentation plan will involve a dedicated website available from our [Cloudamatic](cloudamatic.com) URL.
+This wiki provides preliminary documentation for the mu tooling's initial  Open Source release.  Our eventual documentation plan will involve a dedicated website available from our [Cloudamatic](https://www.cloudamatic.com) website.
 
 ###Contents #
 * [[High Level Architecture | Architecture]] (for architects)
