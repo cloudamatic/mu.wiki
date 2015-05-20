@@ -121,3 +121,56 @@ You can access the wordpress admin dashboard (<ELB CNAME>/wp-login.php) using th
 username: admin
 
 password: admin
+
+
+## Tiered Demo
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_master.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_lnxapps_lb.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_lnxapps_pools.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_bastion.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_database.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_proxy_lb.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_proxy_pool.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_security_groups_1.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_security_groups_2.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_vpc.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_winapps_pool.png)
+
+<Description>
+
+![Complex_Use_Cases](Complex_Use_Cases_images\/tiered_winlb.png)
+
+<Description>
+
+
