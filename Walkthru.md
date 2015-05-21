@@ -7,7 +7,7 @@ Figure 1: View of mu demos in GitHub
 
 Optionally additional targeted deployments for useful services such as GlusterFS clusters, etc. will be available in future outside the open source project through our enhanced Apps program.  [Contact us](mailto:robert.patt-corner@eglobaltech.com) if you're interested in enhanced apps or Cloudamatic/mu training. 
 ###The Absolute Bare Minimum
-The simple-server basket of kittens (BOK) below represents the absolute bare minimum descriptor to bring up a server.  While not that useful in itself, it illustrates how little is required to start using Platform.mu, and provides a building block for more complex and useful deployments:
+The simple-server basket of kittens (BOK) below represents the absolute bare minimum descriptor to bring up a server.  While not that useful in itself, it illustrates how little is required to start using Cloudamatic, and provides a building block for more complex and useful deployments:
 <center>
 ![simple-server](Walkthru_images\/simple-server.png)
 
@@ -25,7 +25,7 @@ As you see, all you need to do is:
 Note that we're using AWS as a deploy target in all our documentation
 
 ###Adding Ingress, Illustrating Windows
-Platform.mu is adaptable to a wide range of operating systems, and supports Windows as well as Linux for deployment nodes.  Here's our simple server configured to run a windows instance, adding a few minor features along the way:
+Cloudamatic is adaptable to a wide range of operating systems, and supports Windows as well as Linux for deployment nodes.  Here's our simple server configured to run a windows instance, adding a few minor features along the way:
 
 ![windows](Walkthru_images\/windows.png)
 
@@ -40,7 +40,7 @@ The inline ingress-rule is to illustrate simplicity,.  Usually you'll want to pu
 
 ### One Step Up -- A Service that Does (a little) Something
 
-The deployment descriptor below is a very basic single-file BOK to start a single server running PHP.  It goes beyond the absolute minimum in actually "doing something" to the provisioned server resource.  In Platform.mu "doing something" involves configuration (in this case) and orchestration (in more complex cases to come).
+The deployment descriptor below is a very basic single-file BOK to start a single server running PHP.  It goes beyond the absolute minimum in actually "doing something" to the provisioned server resource.  In Cloudamatic "doing something" involves configuration (in this case) and orchestration (in more complex cases to come).
 
 The simple server PHP orchestrates a single server and installs and configures PHP on the machine.
 
