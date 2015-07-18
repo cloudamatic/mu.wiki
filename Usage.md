@@ -1,4 +1,40 @@
 ## Mu Basic Usage
+There are two paths to creating a Mu Master.  
+
+- **Typical Installation**: The simplest and recommended path is to use our CloudFormation script to configure an appropriate Virtual Private Cloud and master with all features enabled, including both a command line and Jenkins GUI user interface.
+- **Custom Installation:** If you prefer, you can also create your own VPC and manually provision a Mu Master.  This gives you more control over the shape of the master VPC and individual settings
+
+## Typical Installation -- CloudFormation bootstrap script
+In this approach we use AWS Cloudformation to bootstrap a Cloudamatic mu master, which you can then use for the Cloudamatic extended capabilities.
+
+1. Create two required AWS account artifacts:
+    - Create a file in S3 containing the private key you want mu to use to access GitHub.  Cloudamatic may be public, but your ancillary repositories may not be.
+    - Create or note an AWS role with permissions you want your mu master to have on your AWS account.  You'll need permissions for provisioning instances, adjusting tags, creating EBS volumes, perhaps RDS databases, etc.
+2. Download the [Cloudamatic CloudFormation template](https://github.com/cloudamatic/mu/blob/headless/install/cfn_create_mu_master.json) for master creation.
+2. Launch the template from AWS command line or console 
+3. You'll need to fill in required parameters for:
+    -  **adminEmail**: The e-mail address of the administrative user for the server, for notifications
+    - **JenkinsAdminEmail**: The e-mail address for the administrative Jenkins user. Sadly Chef requires this be different than admin email 
+    -  **AdminIPCIDR**: The IP address you will initially use to connect to the master for admin access, in CIDR format, e.g.. 50.1.1.1/32 
+    -  **adminPassword**: Password used for mu and Jenkins admin users.  Both are parallel admin functions using different interfaces
+    -  **KeyName**: Name of an existing EC2 KeyPair to enable SSH access to Cloudamatic Server
+    -  **GitHubKey**: The S3 address of a private key to access GitHub for your repositories.
+    -  **masterIAMRole**: The IAM Role you created that defines what your Master can do on AWS
+    
+    The other parameters to the template are filled with reasonable defaults -- change them if needed.
+
+4. Execute the template, changing defaults and filling in parameters as needed.  It takes about a half hour to set up a Mu master.  
+5. Access the master via the Cloudformation output parameters.
+    - Use the address from sshURL output parameter to SSH to the instance, using the private key of the keypair you referenced in KeyName.  Tail the /root/setup.out file to view progress.
+    - Once setup is complete, use the address from the JenkinsURL out parameter to access the Jenkins interface.  Log in as the default administrator "mu_user" with the password you supplied in adminPassword
+
+## Custom Installation
+The Cloudformation installation works by populating environment variables then firing the mu_setup script.  mu_setup has a manual mode where you can supply all parameters by hand.  Using this technique you must create a virtual private cloud and Master instance yourself.
+
+### Creating a Virtual Private Cloud
+You have a wide range of options for your VPC, depending on your security needs and intended use.  The simplest VPC is one with a public subnet for the Mu Master, but this configuration will not meet the requirements for all demos, specifically those that target the master VPC for demo deploys and require a private subnet.
+
+As general guidance the CloudFormation stack can serve as a model for more complex VPC's, but you're free to create whatever is needed, up to and including placing the master itself in a private subnet fronted by a bastion host, a high security pattern.
 
 ### Setting up the Master
 1. Launch an AMI in the public subnet of a VPC for simplest deploy.  More secure and advanced deploys can be done in the private subnet of a VPC with a bastion.  We recommend our hardened public CentOS 6 AMI which you can find in the repository in *mu/modules/mu/defaults/amazon_images.yaml* as the CentOS 6 AMI.
@@ -68,6 +104,84 @@ This is a typical development cycle for deploys using mu tooling:
 1.	List nodes with knife node list, or look at /opt/mu/var/deployments or local equivalent
 1.	ssh as needed with node name, see what's up on the node.  
 1.	Destroy your deploy with a mu-cleanup
+
+### Operations Overview
+
+#### Managing Chef resources in your Chef master instance
+
+**mu-upload-chef-artifacts** handles the synchronization of your local and foreign Chef recipe repositories into your Cloudamatic master.  We use Berkshelf for coordination with remote cookbooks.
+
+    # mu-upload-chef-artifacts -h
+    Syncs Chef code to running Chef master. Optionally refreshes from git.
+    Usage: /opt/mu/lib/bin/mu-upload-chef-artifacts [-a|-r repo_name[:branch] [-r repo_name[:branch] [...]]] [-f [-c <commit>] ] [-d] [-n] [-s]
+        -f: Forcibly re-sync Chef repos from Git before uploading
+            to Chef. Saves your working changes unless -d is specified.
+        -c <commit> (requires -f and at most one -r): Reset to a specific commit.
+        -d: Discard any uncommited changes to currently checked-out branches.
+        -n: No purging of Chef resources, just uploads new Chef data without
+            expunging old resources from the running server.
+        -s: Shortcut mode. Update cookbooks only. Implies -n.
+        -a: Upload currently checked-out branch from ALL Chef repos. Cannot be used
+            with -c or -r.
+        -b <branchname>: Upload the named branch from ALL Chef repos. Useful if
+            you want to use, for example, only master from every repo.
+        -r: A Chef artifact repository to upload. Can specify multiple. See list
+            below. Optionally, specify a branch by appending :branchname (this will
+            override -b).
+    
+    Known Chef artifact repositories, as set by mu-configure. Ordered
+    from lowest priority to highest:
+    mu
+    myorg_platform
+
+Example uses:
+
+_Upload Chef code from currently checked-out branches of all known repositories, but skip purging existing Chef artifacts from the running server:_
+
+    mu-upload-chef-artifacts -n
+
+_Upload Chef code from whatever Mu branch is currently checked out, and from the **newfeature** branch of the **myrepo** repository:_
+
+    mu-upload-chef-artifacts -r mu -r myrepo:newfeature
+
+_Upload Chef code from all known repositories, forcing them to use the **master** branch:_
+
+    mu-upload-chef-artifacts -b master
+
+_Upload Chef code from all known repositories, forcing them to use the **master** branch, resetting to the last commit and discarding all unstaged changes:_
+
+    mu-upload-chef-artifacts -f -d -b master
+
+#### Updating the Mu tools or using alternate versions
+
+**mu-self-update** manages your local copy of the Mu deployment tools and
+baseline Chef recipes.  Its main use is to switch between Git branches to
+work with experimental features.
+
+    # mu-self-update -h
+    Updates Mu scripts in /opt/mu/lib/bin. Optionally refreshes from git.
+    Usage: /opt/mu/lib/bin/mu-self-update [-b <branch>] [-f [-c <commit>] ] [-d]
+        -f: Forcibly re-sync /opt/mu/lib from Git.  Saves your
+            working changes unless -d is specified.
+        -c <commit> (requires -f): Reset to a specific commit.
+        -b <branch>: Use a branch in /opt/mu/lib other than master.
+        -d: Discard local changes to current branch.
+
+
+#### Managing your Mu and Master configurations.
+
+**mu-configure** can be used to reconfigure the parameters of your Cloudamatic master. It works identically to **mu_setup**. Your configuration is stored in _~/.murc_ by default.
+
+#### Deploying an application stack
+
+**mu-deploy** creates a deployed application stack from a .json
+description file.  See the _applications/_ directory of your Mu repository for
+examples.
+
+#### Removing an application stack
+
+**mu-cleanup** removes an application stack created by **mu-deploy**
+
 
 ### Mu Debugging techniques
 Things rarely go as planned the first time.  Here are some tips:
