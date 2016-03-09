@@ -33,5 +33,5 @@ For simplicity, leave the other parameters alone for now.  Any of these paramete
 And finally at the end …
  ![InstallHome](Installation_Images/\end_mu_setup.png) 
 
-The [Install Home](https://github.com/cloudamatic/mu/wiki/Install_Home) page illustrates how you can verify your master is correctly set up for deployment.
+The [Install Home](https://github.com/cloudamatic/mu/wiki/Install Home) page illustrates how you can verify your master is correctly set up for deployment.
 
