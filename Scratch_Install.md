@@ -1,5 +1,14 @@
 ## Command Line Mu Master Build  ##
-Here’s a step-by-step guide to build a Cloudamatic master from scratch.  A number of actions reference the cheat sheet of AWS artifacts and parameters you created in the prior section:
+Here’s a step-by-step guide to build a Cloudamatic master from scratch.  A number of actions reference the cheat sheet of AWS artifacts and parameters you created in the prior section.
+
+### A note on VPC Creation ###
+Using this technique you must create or reference an AWS virtual private cloud 
+
+You have a wide range of options for your VPC, depending on your security needs and intended use. The simplest VPC is one with a public subnet for the Mu Master, but this configuration will not meet the requirements for all demos, specifically those that target the master VPC for demo deploys and require a private subnet.
+
+As general guidance the CloudFormation technique can serve as a model for more complex VPC's, but you're free to create whatever is needed, up to and including placing the master itself in a private subnet fronted by a bastion host, a high security pattern.
+
+### Step by Step Instructions ###
 
 1.	Launch an EC2 instance:
   a.	Use the AMI from your cheat sheet
