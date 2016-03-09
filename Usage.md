@@ -1,6 +1,6 @@
 # Accessing and Using the Mu Master
 ## Installation
-See the [README](../master/install) in the install folder for mu master installation instructions
+See the [Install Home](https://github.com/cloudamatic/mu/wiki/Install Home) for mu master installation instructions
 
 ## Access and Usage
 You can access the master via the root account or a privileged or unprivileged user account.  The overall paradigm is:
