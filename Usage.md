@@ -40,7 +40,7 @@ mu-node-manage | Carry out individual and bulk management operations on nodes
 mu-momma-cat | Fires up the management process
 mu-self-update | Updates the binaries from latest code
 mu-upload-chef-artifacts | Uploads current cookbooks
-mu-user-manage | Uploads current cookbooks
+mu-user-manage | Add, delete, or modify users
 
 Lesser known commands, used mainly in setup:
 
