@@ -9,8 +9,8 @@ The mu tooling automatically generates technical documentation on the Cloudamati
 
 The documentation changes with each commit, so we won't reproduce it here as it would become outdated.  However to give a feel for the level and depth, here's a screenshot as of May 2015 of the top level of the documentation:
 
-![TechnicalDocumentation](Technical_Documentation_images/\TopLevel.png)
+![TechnicalDocumentation](Technical_Documentation_images/TopLevel.png)
 
 And here is the top of the most relevant section, describing the Basket of Kittens and its top level configuration objects, used to configure your deploys.
 
-![TechnicalDocumentation](Technical_Documentation_images/\BOK.png)
+![TechnicalDocumentation](Technical_Documentation_images/BOK.png)
