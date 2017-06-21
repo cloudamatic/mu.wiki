@@ -1,12 +1,11 @@
-##mu Components
-###mu Runtime Environment
+## mu Runtime Environment
 At the highest level, the mu tooling can be operated from any runtime environment capable of supporting a CentOS or
 RedHat Linux instance. The environment must have network connections to the target infrastructure
 where applications and platforms will be deployed. In current practice this translates to a single Cloudamatic
 master running in a default or dedicated VPC (Virtual Private Cloud) environment in Amazon AWS which
 will be assumed for the remainder of this documentation.
 
-###Cloudamatic Master(s) and Master VPCs
+## Cloudamatic Master(s) and Master VPCs
 The Cloudamatic Master and its mu toolset is constructed by means of the install/setup_master.sh script on a CentOS or RedHat
 6.x instance. The master is able to deploy within the scope of the master’s AWS account. Cloudamatic design
 allows for extending the scope of a master to multiple AWS accounts by cross-account role delegation,
@@ -19,18 +18,18 @@ Cloudamatic masters can be accessed by any method capable of issuing a Linux com
 Deployers typically access and operate Cloudamatic masters by means of Jenkins servers, the Linux command
 line, or integrations with arbitrary applications.
 
-###Target VPC’s
+## Target VPC’s
 Cloudamatic masters launch and manage deployments. The best practice and the typical pattern is to target
 deployments to separate AWS VPC (virtual private clouds) to better control access and security. Mu has the
 ability to launch complex deployments into more than one VPC and have the components communicate
 across VPC boundaries by means of VPC peering.
 
-###Target Artifacts
+## Target Artifacts
 mu tooling provisions, configures and orchestrates a wide range of artifacts in target VPCs, including
 instances, instance pools, load balancers, databases, DNS records, security groups, and virtually any
 resource the target environment supports by API.
 
-###Deployment Pattern
+## Deployment Pattern
 Figure 1 below shows a typical Cloudamatic/mu deployment pattern
 On the left a deployer accesses their Cloudamatic master and its mu tooling, in this case by means of a Jenkins interface
 
