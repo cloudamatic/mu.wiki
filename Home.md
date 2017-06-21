@@ -1,16 +1,16 @@
-##Welcome to the Mu wiki! #
+## Welcome to the Mu wiki!
 
-###About mu #
+### About mu 
 mu is the deployer's toolset for the [Cloudamatic](cloudamatic.com) complete cloud deployment solution designed to provision, orchestrate and manage complex
 platforms and applications. Cloudamatic's goal is to offer the ability to automate any arbitrarily complex
 application, platform or combination on a wide range of infrastructure targets, starting with AWS Cloud
 and including other clouds, virtualized environments and bare iron.
 
-####For brevity we'll refer to Cloudamatic's tooling as "Mu" or "mu" throughout the remainder of this documentation.###
+#### For brevity we'll refer to Cloudamatic's tooling as "Mu" or "mu" throughout the remainder of this documentation.
 
 This wiki provides preliminary documentation for the mu tooling's initial  Open Source release.  Our eventual documentation plan will involve a dedicated website available from our [Cloudamatic](https://www.cloudamatic.com) website.
 
-###Contents #
+### Contents 
 * [[High Level Architecture | Architecture]] (for architects)
 * [[Mu Components | Components]] 
 * [[Deployment Descriptors | Deployment Descriptors]] -- Introducing the "Basket of Kittens"
