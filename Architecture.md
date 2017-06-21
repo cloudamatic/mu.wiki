@@ -1,6 +1,4 @@
-#HighLevelArchitecture
-
-##Introducing the mu Tooling
+## Introducing the mu Tooling
 
 As noted in our home page, the deployer and developer tooling and libraries for the Cloudamatic deployment platform are referred to as "mu".  If you're interested, the "mu" name refers to the physics concept of coefficient of friction, which Cloudamatic works to reduce, and to our ongoing "cat metaphor".  It's also much easier to type than "Cloudamatic"
 
