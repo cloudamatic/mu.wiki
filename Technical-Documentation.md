@@ -1,7 +1,7 @@
 ## Technical Documentation ##
 The mu tooling automatically generates technical documentation on the Cloudamatic master.  Best way to explore the documentation is to create a master and browse to its public URL.  You will see:
 
-![TechnicalDocumentation](Technical_Documentation_images/\TechnicalDocumentation.png)
+![TechnicalDocumentation](Technical_Documentation_images/TechnicalDocumentation.png)
 
 * The first entry gives you access to the Nagios monitoring GUI using the credentials you used when creating the master or a user on the master.
 
