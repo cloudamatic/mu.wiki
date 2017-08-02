@@ -1,5 +1,5 @@
 [[High Level Architecture | High-Level-Architecture]]  
-[[Components | Components]]  
+[[Components | Mu-Components]]  
 [[Deployment Descriptors | Deployment Descriptors]]  
 [[Initial Walkthru | Walkthru]]  
 [[Simple Use Cases]]  
