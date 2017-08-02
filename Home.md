@@ -11,7 +11,7 @@ and including other clouds, virtualized environments and bare iron.
 This wiki provides preliminary documentation for the mu tooling's initial  Open Source release.  Our eventual documentation plan will involve a dedicated website available from our [Cloudamatic](https://www.cloudamatic.com) website.
 
 ### Contents 
-* [[High Level Architecture | Architecture]] (for architects)
+* [[High Level Architecture |High-Level-Architecture]] (for architects)
 * [[Mu Components | Components]] 
 * [[Deployment Descriptors | Deployment Descriptors]] -- Introducing the "Basket of Kittens"
 * [[Initial Walkthru | Walkthru]] -- Your first "Basket of Kittens"
