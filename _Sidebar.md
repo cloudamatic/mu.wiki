@@ -1,4 +1,4 @@
-[[High Level Architecture | Architecture]]  
+[[High Level Architecture | High-Level-Architecture]]  
 [[Components | Components]]  
 [[Deployment Descriptors | Deployment Descriptors]]  
 [[Initial Walkthru | Walkthru]]  
