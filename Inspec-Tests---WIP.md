@@ -13,9 +13,9 @@
     - Why? It's a limitation from Inspec. Inspec cannot access node attributes directly from cookbooks. So the store_attr.rb is a recipe that dumps node attributes on the **node** in a temporary file `/tmp/chef_node.json`. Now to access node attributes from the node itself, add this in your test `node =json('/tmp/chef_node.json').params`.
 4. Each servers recipe name from run_list should become a corresponding inspec control in that inspec profile. You will see a step-by-step walkthrough in the next section.
 5. Make sure you have performed mu-deploy after adding the store_attr recipe to BOK.
-
+ the
 ## Creating Inspec tests ( Assuming you have a working BOK)
-1. Ensure **each server** in BOK has the following recipe in run_list at the **end** `recipe[demo::store_attr]`
+1. Ensure you have performed a mu-deploy after adding following recipe in run_list at the **end** `recipe[demo::store_attr]` of each servers run_list.
 2. Navigate to test directory `/opt/mu/lib/test`
 3. Generate Inspec Profile `inspec init profile <your_profile_name>`
 4. Create a new control.rb file in `/opt/mu/lib/test/<your_profile_name>/controls/`. Name of the file can be anything.
