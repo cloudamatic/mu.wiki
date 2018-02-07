@@ -8,10 +8,11 @@
 
 ## Pre-requistes of writing inspec tests for your BOK
 1. Each BOK should have its own Inspec profile to run
-2. Each BOK appname must be unique; this helps locating the correct deploy_id in the deployments directory.
+2. Each BOK appname must be unique. This helps locating the correct deploy_id in the deployments directory.
 3. Each servers run_list **MUST** have `recipe[demo::store_attr]` as the **LAST** recipe to run.
     - Why? It's a limitation from Inspec. Inspec cannot access node attributes directly from cookbooks. So the store_attr.rb is a recipe that dumps node attributes on the **node** in a temporary file `/tmp/chef_node.json`. Now to access node attributes from the node itself, add this in your test `node =json('/tmp/chef_node.json').params`.
 4. Each servers recipe name from run_list should become a corresponding inspec control in that inspec profile.
+5. Make sure you have performed mu-deploy after adding the store_attr recipe to BOK.
 
 ## Creating Inspec tests ( Assuming you have a working BOK)
 1. Ensure **each server** in BOK has the following recipe in run_list at the **end** `recipe[demo::store_attr]`
