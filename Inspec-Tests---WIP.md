@@ -35,6 +35,7 @@
             # inspec-resources to test flask recipe
         end
         ```
+        - Notice how control names match the recipe names. This is a MUST and it is case-sensitive
         - Inspec Resource Docs : https://www.inspec.io/docs/reference/resources/
 5. Add Mu-Base Tests in ALL your inspec profiles. **_( MUST )_**.
 6. Steps to include base tests in your inspec_profile. Mu-deploy base tests profile `/opt/mu/lib/test/mu-tools-test`
