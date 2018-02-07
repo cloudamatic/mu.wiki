@@ -72,7 +72,6 @@
     * -l => local mode
 - You should be using the `-l` flag all the time, the only time when its not used is when inspec is running on a CI Server Job.
 
-
 ## Do we have any base tests?
 - YES! When we perform a mu-deploy or when we create a new mu-master we do run few base cookbooks.
 - We have 2 inspec_profiles handling this;
