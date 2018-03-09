@@ -50,7 +50,7 @@ Inspec isn't currently installed as part of mu.  Installation instructions [here
         - name: mu-tools-test
         path: ../mu-tools-test
         ```
-   3. Re-build inspec.lock file; `inspec vendor --overwrite`
+   3. Path to the inspec root `/opt/mu/lib/test` and re-build inspec.lock file; `inspec vendor --overwrite`
    4. Edit your control.rb file and add the following to the top and outside an existing control block. `    include_controls 'mu-tools-test'`
 7. Your inspec control.rb file should look something similar to this;
     ```
