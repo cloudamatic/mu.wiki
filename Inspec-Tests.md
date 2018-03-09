@@ -1,6 +1,8 @@
 ## Overview
 - Inspec tests are used to verify whether a node convergence meets the desired configuration.
 - Inspec tests are ran over ssh using Inspec CLI. So it does require ssh_user, host name, and the private key.
+## Installing Inspec
+Inspec isn't currently installed as part of mu.  Installation instructions [here](https://github.com/chef/inspec#installation)
 
 ## Inspec Vocabs
 - Inspec Profile : A Inspec profile is a Test Suite. An Inspec profile can have multiple tests(controls). It is very much like a cookbook
