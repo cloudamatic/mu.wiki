@@ -73,7 +73,7 @@ Inspec isn't currently installed as part of mu.  Installation instructions [here
 ## Running an Inspec profile (Make sure to be inside the test directory)
 - Testing locally after a mu-deploy, but only possible if clean up was NOT performed; `python exec_inspec.py -p <inspec_profile_name> -b <bok_file_name.yaml> -l`
     * -p => Inspec Profile Name
-    * -b => BOK name
+    * -b => BOK file name, including the extension
     * -l => local mode
 - You should be using the `-l` flag all the time, the only time when its not used is when inspec is running on a CI Server Job.
 
