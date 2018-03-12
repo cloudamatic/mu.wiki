@@ -44,13 +44,14 @@ Inspec isn't currently installed as part of mu.  Installation instructions [here
 5. Add Mu-Base Tests in ALL your inspec profiles. **_( MUST )_**.
 6. Steps to include base tests in your inspec_profile;
     1. Navigate in your Inspec Profile.
-    2. Edit the inspec.yml file and add the following;
+    2. Edit the inspec.yml file and add the following (YAML is indent space sensitive!).  Note that the path to mu-tools-test is relative to the test you are running, not the directory you are running the test from
         ```
         depends:
         - name: mu-tools-test
           path: ../mu-tools-test
         ```
-   3. Path to the inspec root `/opt/mu/lib/test` and re-build inspec.lock file; `inspec vendor --overwrite`
+   3. Path to the inspec root `/opt/mu/lib/test` and re-build inspec.lock file, insesrting your test directory appropriately, e.g.;:
+ `inspec vendor [YOURTESTDIRECTORY] --overwrite`
    4. Edit your control.rb file and add the following to the top and outside an existing control block. `    include_controls 'mu-tools-test'`
 7. Your inspec control.rb file should look something similar to this;
     ```
