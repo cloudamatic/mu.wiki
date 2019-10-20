@@ -1,8 +1,10 @@
 Ideal for long-term resource management and Chef-based ecosystems.
 
 ### Quickstart
-* Run the [install shell script](https://raw.githubusercontent.com/cloudamatic/mu/master/install/installer)
+* Run the [install shell script](https://raw.githubusercontent.com/cloudamatic/mu/master/install/installer) as root on the target host
 * When prompted, enter required configuration values for `Public Address`, `Admin Email`, and `Local Hostname`.  These can also be passed to the installer with `--public-address`, `--mu-admin-email`, and `--hostname` options. Other configuration values may be specified now, or changed post-installation by running `mu-configure`.
+* Log out and back in, or source the root user's `.bashrc` file, to update paths and other environment variables
+* Create non-root developer or administrator accounts with `mu-user-manage` or, for non-production test environments, simply start using Mu
 
 ### Bundled Features
 * Pre-built Ruby and Python environments for cloud utilities
