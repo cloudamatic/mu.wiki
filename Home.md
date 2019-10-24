@@ -18,7 +18,7 @@ This wiki provides preliminary documentation for the mu tooling's initial  Open 
 * [[Simple use cases|Simple Use Cases]] and examples
 * [[More complex use cases|Complex Use Cases]] and examples
 * [[Mu usage | Usage]] 
-* [[Mu Technical Documentation](https://cloudamatic.gitlab.io/mu/)] 
+* [Mu Technical Documentation](https://cloudamatic.gitlab.io/mu/)
 * [[Development Process| Development Process]]
 
 
