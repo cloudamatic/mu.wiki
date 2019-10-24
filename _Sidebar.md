@@ -8,4 +8,4 @@
 [[Usage]]  
 [[Mu Master Backup ]]  
 [Inspec Tests](Inspec-Tests)  
-[[Technical Documentation]]  
+[Technical Documentation](https://cloudamatic.gitlab.io/mu/)
