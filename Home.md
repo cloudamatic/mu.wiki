@@ -12,7 +12,6 @@ This wiki provides preliminary documentation for the mu tooling's initial  Open 
 
 ### Contents 
 * [[High Level Architecture |High-Level-Architecture]] (for architects)
-* [[Mu Components | Mu-Components]] 
 * [[Deployment Descriptors | Deployment Descriptors]] -- Introducing the "Basket of Kittens"
 * [[Initial Walkthru | Walkthru]] -- Your first "Basket of Kittens"
 * [[Simple use cases|Simple Use Cases]] and examples
