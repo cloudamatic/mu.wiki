@@ -1,4 +1,4 @@
-[[Install | Install]]
+[[Install]]
 [[Deployment Descriptors | Deployment Descriptors]]  
 [[Initial Walkthru | Walkthru]]  
 [[Simple Use Cases]]  
