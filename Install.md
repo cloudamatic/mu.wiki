@@ -38,7 +38,7 @@ Dedicating a virtual machine for managing Mu deployments has a number of advanta
 * 389ds LDAP directory
 * Centralized rsyslog repository
 
-### Spin off a Master from a gem-based installation
+### Option A: Spin off a Master from a gem-based installation
 
 Use a Mu deployment descriptor (a [Basket of Kittens](Deployment-Descriptors)) specifically for creating Mu Masters in our supported cloud providers.
 
@@ -51,7 +51,7 @@ $ mu-deploy mu-master.yaml -p cloud=Google
 
 By default this will name the VM and associated resources `mu-master`. You can customize this with `-p name=my-name-here`.
 
-### Install from scratch
+### Option B: Install from scratch
 
 1. Create a virtual machine, typically in the cloud provider into which you'll be deploying resources. If Mu will be deploying nodes which will run Chef, ensure that these nodes will have a route to "phone home" to the Chef server, either over the public internet or (more securely) through private VPC connections. OPTIONAL: Associate machine credentials with administrative privileges with your virtual machine.
 2. Run the [install shell script](https://raw.githubusercontent.com/cloudamatic/mu/master/install/installer) as root on the target host. This will install a few required packages, bootstrap a minimal Chef installation, and retrieve Mu's own code.
