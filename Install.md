@@ -22,7 +22,7 @@ Several cloud provider SDKs (Azure, Google, and Amazon) which are integrated wit
 
 The gem version of Mu includes the core deployment engine and Ansible for instance grooming. If you require Chef, or other large-footprint bundled features, you may instead want to install a dedicated Mu Master host.
 
-# Install a Dedicated Mu Master
+# A Bigger Pawprint: Install a Dedicated Mu Master
 
 Dedicating a virtual machine for managing Mu deployments has a number of advantages. We recommend it for projects that will manage long-term resources, have multiple administrators, require Chef, or benefit from integrated monitoring.
 
