@@ -1,5 +1,5 @@
 [[Install]]  
-[[Deployment Descriptors | Deployment Descriptors]]  
+[[Your First Deployment]]  
 [[Initial Walkthru | Walkthru]]  
 [[Simple Use Cases]]  
 [[More Complex Cases | Complex Use Cases]]  
