@@ -13,7 +13,6 @@ This wiki provides preliminary documentation for the mu tooling's initial  Open 
 ### Contents 
 * [[Install | Install]] -- Get Started
 * [[Your First Deployment]] -- Introducing the "Basket of Kittens"
-* [[Initial Walkthru | Walkthru]] -- Your first "Basket of Kittens"
 * [[Simple use cases|Simple Use Cases]] and examples
 * [[More complex use cases|Complex Use Cases]] and examples
 * [[Mu usage | Usage]] 
