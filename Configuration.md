@@ -6,7 +6,7 @@ Simple [gem-based Mu installations](https://github.com/cloudamatic/mu/wiki/Insta
 
 If you've installed a [dedicated Mu Master](https://github.com/cloudamatic/mu/wiki/Install#a-bigger-pawprint-install-a-dedicated-mu-master), the main systemwide Mu configuration will be in `/opt/mu/etc/mu.yaml`. Non-root users on dedicated Mu Masters can customize some variables in their own personal `~/.mu.yaml` files. 
 
-This file can be edited directly, but it's generally recommended to operate on it using `mu-configure`.
+This file can be edited directly, but it's typically operated on by using `mu-configure`.
 
 # mu-configure 
 
