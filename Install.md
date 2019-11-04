@@ -4,7 +4,7 @@ In a Ruby 2.4 or greater environment:
 
 `gem install cloud-mu`
 
-Then, after ensuring that gem-managed executables are in your path, [configure your environment and add cloud provider credentials with|Configure]:
+Then, after ensuring that gem-managed executables are in your path, [configure your environment and add cloud provider credentials with](Configure):
 
 `mu-configure`
 
