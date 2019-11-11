@@ -10,14 +10,35 @@ This file can be edited directly, but it's typically operated on by using `mu-co
 
 # mu-configure 
 
-[install-time example of required input]
+`mu-configure` is a menu-driven command line utility used to edit your `mu.yaml` file. During a [manual full installation](https://github.com/cloudamatic/mu/wiki/Install#option-b-install-from-scratch), you will be prompted by `mu-configure` for initial setup parameters:
 
-[adding a set of cloud provider credentials]
+```
+1) Public Address - REQUIRED
+2) Admin Email - REQUIRED
+3) Admin Name - Mu Administrator (DEFAULT)
+4) Local Hostname - REQUIRED
+5) Momma Cat Listen Port - 2260 (DEFAULT)
+6) Banner - Mu Master at stange-mu-dev (DEFAULT)
+7) Mu Tools Repository - git://github.com/cloudamatic/mu.git (DEFAULT)
+8) Additional Repositories - ["https://github.com/cloudamatic/mu_demo_platform"] (DEFAULT)
+9) Mu Master Runlist Extras
+10) Invade Foreign VPCs? - false (DEFAULT)
+11) Ansible directory
+12) Amazon Web Services
+13) Google Cloud Platform
+14) Microsoft Azure Cloud Computing Platform & Services
+```
 
-[passing CLI options instead of using the menu]
+Only `Public Address`, `Admin Email`, and `Local Hostname` are required during initial installation. Note that `Public Address` can be, but is not always, the local machine's first IP address. This field may also be a hostname, an aliased public IP exposed by a cloud provider, or the address of a load balancer or proxy server.
+
+In a [gem-based installation](https://github.com/cloudamatic/mu/wiki/Install#the-simple-way-install-the-gem]), Mu will attempt to autodetect as much configuration as possible, but in most circumstances you will need to run `mu-configure` to add cloud provider credentials.
+
+Most options are also exposed as switches, for use with no-menu mode (`-n`). See `mu-configure --help` for details.
+
+# Amazon Web Services accounts
 
 
-# Google Cloud Project accounts:
+# Google Cloud Project accounts
 
 The Google subsection of the `mu-configure` menu:
 
