@@ -53,6 +53,8 @@ If you are in a [GSuite or Cloud Identity](https://cloud.google.com/resource-man
 
 Mu can also manage GSuite-level GCP resources, such as users and groups. This requires a special [delegation of directory-level privileges](https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority) to Mu's GCP service account. Certain folder and project management API calls also require this delegation.
 
+These instructions are intended for [GSuite](https://gsuite.google.com/) customers. While they are also applicable to [Cloud Identity](https://support.google.com/a/answer/7389973?hl=en) domains, Oauth delegation does not seem to work consistently with Cloud Identity. Investigation with Google Support is ongoing.
+
 1. On the `Service Accounts` management tab, click on your service account to view its details. In the `Unique ID` field, there should be a long numeric string. Save this string.
 2. As a GSuite domain administrative user, log into [admin.google.com](https://admin.google.com). Choose `Security`, the `Single Sign On`, and look for the `Entity ID` field. The value after `idpid= in the URL there should be the `Customer ID`. Save this string.
 3. Using `mu-configure`, fill in the `GSuite Customer ID` value with the string obtained in step 2, and the `GSuite Masquerade User` value with the email address of a GSuite user in this organization with appropriate domain privileges.
