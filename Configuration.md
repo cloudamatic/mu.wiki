@@ -138,5 +138,3 @@ Azure credentials can be retrieved from the Azure web portal.
 * `directory_id` - A GUID string. Can be retrieved from the [Azure Active Directory Properties](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties) page.
 
 We suggest creating a [Managed Identity](https://portal.azure.com/#blade/HubsExtension/BrowseResourceBlade/resourceType/Microsoft.ManagedIdentity%2FuserAssignedIdentities) for Mu's application credentials. When creating, be sure to retrieve and save the `client_secret`, which can only be accessed once. Then, return to the [Subscriptions](https://portal.azure.com/#blade/Microsoft_Azure_Billing/SubscriptionsBlade) page and select your subscription to reach its dashboard. From there, `Access control (IAM)`, and choose `Add a role assignment` to grant Mu subscription-wide administrator privileges so that it can create and delete resources, modify users, etc.
-
-# mu-user-manage
