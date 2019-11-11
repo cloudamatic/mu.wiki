@@ -17,7 +17,7 @@ This file can be edited directly, but it's typically operated on by using `mu-co
 [passing CLI options instead of using the menu]
 
 
-# Adding credentials for a Google Cloud Project account:
+# Google Cloud Project accounts:
 
 The Google subsection of the `mu-configure` menu:
 
@@ -49,7 +49,7 @@ If you are in a GSuite or Cloud Identity environment, with multiple projects, ch
 
 
 
-# Adding credentials for a Microsoft Azure account
+# Microsoft Azure accounts
 
 The Azure subsection of the `mu-configure` menu:
 
