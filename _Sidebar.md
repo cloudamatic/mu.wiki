@@ -1,4 +1,5 @@
 [[Install]]  
+[[Configuration]]  
 [[Your First Deployment]]  
 [[Simple Use Cases]]  
 [[More Complex Cases | Complex Use Cases]]  
