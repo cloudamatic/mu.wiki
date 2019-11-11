@@ -37,6 +37,30 @@ Most options are also exposed as switches, for use with no-menu mode (`-n`). See
 
 # Amazon Web Services accounts
 
+```
+1) Default Target Account
+2) Default Region - us-east-1 (DEFAULT)
+3) Credentials Vault:Item
+4) Credentials File
+5) Access Key
+6) Access Secret
+7) Log and Secret Bucket Name - REQUIRED
+8) Is Default - false (DEFAULT)
+9) Name - REQUIRED
+```
+
+Unless Mu is installed on an AWS instance which has, via an Instance Profile, working administrative API credentials, you will need to retrieve an Access Key and a Secret from an appropriate IAM user and provide them to Mu.
+
+1. Create a user in the [IAM Console](https://console.aws.amazon.com/iam/home?#/users), being sure to check the `Programmatic access` box when doing so.
+2. In the permissions pane, either assign the user to a group with administrative access, or use the `Attach existing policies directly` option to attach the `AdministratorAccess` policy.
+3. Tag and review the account as desired, then create it
+4. Retrieve the access key and secret from the next page. Note that the latter will not be retrievable again. If necessary, you can edit the user to add a new key/secret pair later.
+
+These credentials can be inserted into Mu in any of several ways:
+
+* If in a Chef environment (such as a full Mu Master install), create a vault item with `access_key` and `access_secret` elements, like `knife vault create myawsacct creds '{ "access_key": "foo", "access_secret": "bar" }'`
+* Insert the raw `Access Key` and `Access Secret` strings using those menu options
+* Use the `Credentials File` option with a path to an [awscli](https://aws.amazon.com/cli/) style credentials .ini file.
 
 # Google Cloud Project accounts
 
