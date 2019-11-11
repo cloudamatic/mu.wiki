@@ -12,6 +12,7 @@ This wiki provides preliminary documentation for the mu tooling's initial  Open 
 
 ### Contents 
 * [[Install | Install]] -- Get Started
+* [[Configuration | Configuration]] -- Integrate your cloud environment(s) into Mu
 * [[Your First Deployment]] -- Introducing the "Basket of Kittens"
 * [[Simple use cases|Simple Use Cases]] and examples
 * [[More complex use cases|Complex Use Cases]] and examples
