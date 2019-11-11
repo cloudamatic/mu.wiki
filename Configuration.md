@@ -16,7 +16,40 @@ This file can be edited directly, but it's typically operated on by using `mu-co
 
 [passing CLI options instead of using the menu]
 
-# Adding a Microsoft Azure account
+
+# Adding credentials for a Google Cloud Project account:
+
+The Google subsection of the `mu-configure` menu:
+
+```
+1) Default Project - REQUIRED
+2) Credentials Vault:Item
+3) Credentials File
+4) Base64-Encoded Credentials
+5) Default Region - us-east4 (DEFAULT)
+6) Log and Secret Bucket Name - REQUIRED
+7) GSuite Masquerade User
+8) GSuite Customer ID
+9) Is Default Account - false (DEFAULT)
+11) Name - REQUIRED
+```
+
+The Google Cloud layer uses the credentials of a GCP Service Account. Navigate to the [Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts) page of the GCP console in your project, and choose `Create Service Account`. Under most circumstances, you will want to grant `Project => Owner` permissions to this service account. Be sure to select `Create Key` (JSON), which should generate and automatically download a JSON file with service credentials.
+
+
+### GSuite and Cloud Identity
+
+If you are in a GSuite or Cloud Identity environment, with multiple projects, choose or create a project intended for long-term administrative use when creating your service account. You can later grant access to multiple projects one of several ways:
+
+* Grant domain-wide access to Mu by selecting your whole organization from the drop-down menu at the top of the page. Go to the `IAM` pane and add the service account user from your administrative project to the domain. You may also wish to add `Resource Manager => Organization Administrator`, if Mu will be expected to have full dominion over all organization resources.
+* Navigate to a folder which contains projects which Mu will be permitted to manage. Go to the `IAM` pane and add the service account user from your administrative project to this folder (and thus all child folders/projects), with the `Project => Owner` role. You may also wish to add `Resource Manager => Folder Admin`, if Mu will be creating and deleting folders.
+* Navigate to each individual project which Mu will be permitted to manage. Go to the `IAM` pane and add the service account user from your administrative project to this project, with the `Owner` role.
+
+
+
+
+
+# Adding credentials for a Microsoft Azure account
 
 The Azure subsection of the `mu-configure` menu:
 
