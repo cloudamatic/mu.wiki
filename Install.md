@@ -44,7 +44,7 @@ Dedicating a virtual machine for managing Mu deployments has a number of advanta
 
 Use a Mu deployment descriptor (a [Basket of Kittens](Deployment-Descriptors)) specifically for creating Mu Masters in our supported cloud providers.
 
-Using `mu-configure`, ensure that your gem-based installation has been configured with credentials for the cloud provider in question. Then:
+Using `mu-configure`, ensure that your gem-based installation has been [configured with credentials](Configure) for the cloud provider in question. Then:
 
 ```
 $ curl https://raw.githubusercontent.com/cloudamatic/mu/development/install/mu-master.yaml -o mu-master.yaml
