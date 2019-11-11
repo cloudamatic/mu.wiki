@@ -45,7 +45,7 @@ These credentials can be inserted into Mu in any of several ways:
 
 ### GSuite and Cloud Identity
 
-If you are in a GSuite or Cloud Identity environment, with multiple projects, choose or create a project intended for long-term administrative use when creating your service account. You can later grant access to multiple projects one of several ways:
+If you are in a [GSuite or Cloud Identity](https://cloud.google.com/resource-manager/docs/creating-managing-organization) organization, with multiple projects, choose or create a project intended for long-term administrative use when creating your service account. You can later grant access to multiple projects one of several ways:
 
 * Grant domain-wide access to Mu by selecting your whole organization from the drop-down menu at the top of the page. Go to the `IAM` pane and add the service account user from your administrative project to the domain. You may also wish to add `Resource Manager => Organization Administrator`, if Mu will be expected to have full dominion over all organization resources.
 * Navigate to a folder which contains projects which Mu will be permitted to manage. Go to the `IAM` pane and add the service account user from your administrative project to this folder (and thus all child folders/projects), with the `Project => Owner` role. You may also wish to add `Resource Manager => Folder Admin`, if Mu will be creating and deleting folders.
@@ -54,9 +54,19 @@ If you are in a GSuite or Cloud Identity environment, with multiple projects, ch
 Mu can also manage GSuite-level GCP resources, such as users and groups. This requires a special [delegation of directory-level privileges](https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority) to Mu's GCP service account. Certain folder and project management API calls also require this delegation.
 
 1. On the `Service Accounts` management tab, click on your service account to view its details. In the `Unique ID` field, there should be a long numeric string. Save this string.
-2. As a GSuite domain administrative user, log into [admin.google.com]. Choose `Security`, the `Single Sign On`, and look for the `Entity ID` field. The value after `idpid= in the URL there should be the `Customer ID`. Save this string.
-3. 
+2. As a GSuite domain administrative user, log into [admin.google.com](https://admin.google.com). Choose `Security`, the `Single Sign On`, and look for the `Entity ID` field. The value after `idpid= in the URL there should be the `Customer ID`. Save this string.
+3. Using `mu-configure`, fill in the `GSuite Customer ID` value with the string obtained in step 2, and the `GSuite Masquerade User` value with the email address of a GSuite user in this organization with appropriate domain privileges.
+3. Now, as a GSuite domain administrative user, navigate to the [Oauth Client Management page](https://admin.google.com/AdminHome?chromeless=1#OGX:ManageOauthClients). In the `Client Name` field, enter the service account unique ID we saved in step 1. In the `API Scopes` field, enter the following list of scopes:
 
+```
+https://www.googleapis.com/auth/admin.directory.group.member, https://www.googleapis.com/auth/admin.directory.group, https://www.googleapis.com/auth/admin.directory.user, https://www.googleapis.com/auth/admin.directory.domain, https://www.googleapis.com/auth/admin.directory.orgunit, https://www.googleapis.com/auth/admin.directory.rolemanagement, https://www.googleapis.com/auth/admin.directory.customer, https://www.googleapis.com/auth/admin.directory.user.alias, https://www.googleapis.com/auth/admin.directory.userschema, https://www.googleapis.com/auth/admin.directory.group.member.readonly, https://www.googleapis.com/auth/admin.directory.group.readonly, https://www.googleapis.com/auth/admin.directory.user.readonly, https://www.googleapis.com/auth/admin.directory.domain.readonly, https://www.googleapis.com/auth/admin.directory.orgunit.readonly, https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly, https://www.googleapis.com/auth/admin.directory.customer.readonly, https://www.googleapis.com/auth/admin.directory.user.alias.readonly, https://www.googleapis.com/auth/admin.directory.userschema.readonly
+```
+
+To only grant Mu read-only access to organization-level resources, you can instead use:
+
+```
+https://www.googleapis.com/auth/admin.directory.group.member.readonly, https://www.googleapis.com/auth/admin.directory.group.readonly, https://www.googleapis.com/auth/admin.directory.user.readonly, https://www.googleapis.com/auth/admin.directory.domain.readonly, https://www.googleapis.com/auth/admin.directory.orgunit.readonly, https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly, https://www.googleapis.com/auth/admin.directory.customer.readonly, https://www.googleapis.com/auth/admin.directory.user.alias.readonly, https://www.googleapis.com/auth/admin.directory.userschema.readonly
+```
 
 # Microsoft Azure accounts
 
