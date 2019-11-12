@@ -47,7 +47,7 @@ Use a Mu deployment descriptor (a "Basket of Kitten") specifically for creating 
 Using `mu-configure`, ensure that your gem-based installation has been [configured with credentials](Configuration) for the cloud provider in question. Then:
 
 ```
-$ curl https://raw.githubusercontent.com/cloudamatic/mu/development/install/mu-master.yaml -o mu-master.yaml
+$ curl https://raw.githubusercontent.com/cloudamatic/mu/master/install/mu-master.yaml -o mu-master.yaml
 $ mu-deploy mu-master.yaml -p cloud=Google
 ```
 
