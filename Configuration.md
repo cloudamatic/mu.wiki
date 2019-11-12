@@ -1,6 +1,6 @@
 # mu.yaml
 
-Mu's configuration is stored in `mu.yaml`. An exhaustive list of options can be found [here](http://54.175.86.194/docs/MuYAML.html).
+Mu's configuration is stored in `mu.yaml`. An exhaustive list of options can be found [here](https://cloudamatic.gitlab.io/mu/MuYAML.html).
 
 Simple [gem-based Mu installations](https://github.com/cloudamatic/mu/wiki/Install#the-simple-way-install-the-gem) will look for `~/.mu.yaml` in the home of the invoking user.
 
