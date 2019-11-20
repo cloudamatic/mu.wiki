@@ -61,6 +61,15 @@ By default this will name the VM and associated resources `mu-master`. You can c
 4. Log out and back in, or source the root user's `.bashrc` file, to update paths and other environment variables
 5. Create non-root developer or administrator accounts with `mu-user-manage` or, for non-sensitive test environments, simply start using Mu
 
+### Option C: Use Docker container
+
+Use a Docker container as your Mu Master, either on-prem or in the cloud.
+
+1. [Install Docker](https://docs.docker.com/get-started/#install-docker-desktop) where you will be hosting the Mu Master
+1. run `docker pull egtlabs/mu` to create a copy of the latest container image locally
+1. use `docker run -d -p 2260:2260 egtlabs/mu` to create a copy of the container locally
+1. Using `mu-configure`, ensure that your docker-based installation has been [configured with credentials](Configuration) in order to deploy into supported cloud providers.
+
 ### Gotchas
 
 The installer expects to be able to reach external Git and Yum repositories, and must be run on a host with internet connectivity.
