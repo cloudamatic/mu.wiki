@@ -70,7 +70,6 @@ Use a Docker container as your Mu Master, either on-prem or in the cloud.
 1. use `docker run -d -p 2260:2260 egtlabs/mu` to start the container
 1. Use `docker ps` to get the name of the container runing the egtlabs/mu container image
 1. Use the command `docker exec -it <container name> /bin/bash` to get a bash shell in the container
-1. run `mu-momma-cat start` to start the momma-cat server
 1. Using `mu-configure`, ensure that your docker-based installation has been [configured with credentials](Configuration) in order to deploy into supported cloud providers.
 
 ### Gotchas
