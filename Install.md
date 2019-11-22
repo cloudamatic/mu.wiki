@@ -18,6 +18,17 @@ Add to your `Gemfile`:
 
 `gem 'cloud-mu'`
 
+### Do it with Docker
+
+There is a publicly available Docker container available with a gem-based Mu environment pre-installed.
+
+1. [Install Docker](https://docs.docker.com/get-started/#install-docker-desktop) where you will be hosting the Mu Master
+1. run `docker pull egtlabs/mu` to create a copy of the latest container image locally
+1. use `docker run -d -p 2260:2260 egtlabs/mu` to start the container
+1. Use `docker ps` to get the name of the container runing the egtlabs/mu container image
+1. Use the command `docker exec -it <container name> /bin/bash` to get a bash shell in the container
+1. Using `mu-configure`, ensure that your docker-based installation has been [configured with credentials](Configuration) in order to deploy into supported cloud providers.
+
 ### Gotchas
 
 Several cloud provider SDKs (Azure, Google, and Amazon) which are integrated with Mu require [gems with extensions](https://guides.rubygems.org/gems-with-extensions/). If these are not already available on your system, rubygems will attempt to download and install them. Since these require compiled C library interfaces, your system will need working compiler tools and appropriate headers for the system libraries on which they depend.
@@ -61,16 +72,7 @@ By default this will name the VM and associated resources `mu-master`. You can c
 4. Log out and back in, or source the root user's `.bashrc` file, to update paths and other environment variables
 5. Create non-root developer or administrator accounts with `mu-user-manage` or, for non-sensitive test environments, simply start using Mu
 
-### Option C: Use Docker container
 
-Use a Docker container as your Mu Master, either on-prem or in the cloud.
-
-1. [Install Docker](https://docs.docker.com/get-started/#install-docker-desktop) where you will be hosting the Mu Master
-1. run `docker pull egtlabs/mu` to create a copy of the latest container image locally
-1. use `docker run -d -p 2260:2260 egtlabs/mu` to start the container
-1. Use `docker ps` to get the name of the container runing the egtlabs/mu container image
-1. Use the command `docker exec -it <container name> /bin/bash` to get a bash shell in the container
-1. Using `mu-configure`, ensure that your docker-based installation has been [configured with credentials](Configuration) in order to deploy into supported cloud providers.
 
 ### Gotchas
 
