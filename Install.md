@@ -53,7 +53,7 @@ Dedicating a virtual machine for managing Mu deployments has a number of advanta
 
 ### Option A: Spin off a Master from a gem-based installation
 
-Use a Mu deployment descriptor (a "Basket of Kitten") specifically for creating Mu Masters in our supported cloud providers.
+Use a Mu deployment descriptor (a "Basket of Kittens") specifically for creating Mu Masters in our supported cloud providers.
 
 Using `mu-configure`, ensure that your gem-based installation has been [configured with credentials](Configuration) for the cloud provider in question. Then:
 
