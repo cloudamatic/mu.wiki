@@ -58,8 +58,8 @@ Unless Mu is installed on an AWS instance which has, via an Instance Profile, wo
 
 These credentials can be inserted into Mu in any of several ways:
 
-* If in a Chef environment (such as a full Mu Master install), create a vault item with `access_key` and `access_secret` elements, like `knife vault create myawsacct creds '{ "access_key": "foo", "access_secret": "bar" }'`
-* Insert the raw `Access Key` and `Access Secret` strings using those menu options
+* If in a Chef environment (such as a full Mu Master install), create a vault item with `access_key` and `access_secret` elements, like `knife vault create myawsacct creds '{ "access_key": "foo", "access_secret": "bar" }'`. Then, using the menu options in `mu-configure`, select `Credentials Vault:Item` and point it to your new credentials.
+* Insert the raw `Access Key` and `Access Secret` strings using those `mu-configure` menu options/
 * Use the `Credentials File` option with a path to an [awscli](https://aws.amazon.com/cli/) style credentials .ini file.
 
 # Google Cloud Project accounts
